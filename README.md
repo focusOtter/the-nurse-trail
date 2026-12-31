@@ -38,8 +38,19 @@ This game follows the Focus Otter game-dev playbook — engine rules, art pipeli
 
 Short version: Phaser for 2D/web, prototype first, the player's verdict on feel is the acceptance test.
 
+## Run Locally
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm run build` to create the production site in `dist/`.
+
+Click or tap the on-screen buttons to play. On a keyboard, use **Enter** or **Space** to advance a week or continue from a result, **1–4** for Faker Check moves and Edible Incident tasks, and **M** to toggle sound.
+
 ## Status
 
-Design phase. Full design doc: [DESIGN.md](DESIGN.md).
+Playable v1 prototype. Full design doc: [DESIGN.md](DESIGN.md).
 
 Built with Phaser (2D, web). A family project: one game for each member of the family — this one is the nurse's.
