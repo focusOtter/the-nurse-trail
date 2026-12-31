@@ -1,1 +1,31 @@
-# the-nurse-trail
+# The Nurse Trail
+
+**Can you survive the school year?**
+
+Oregon Trail, but the wagon is a school nurse's office. The trail is the school year — September to the last day of school. You are the nurse. Reach June with your sanity intact.
+
+## The game
+
+- **Outfitting (August):** spend the district supply budget before the year starts. Ice packs, band-aids, tissues, crackers, juice boxes. Every choice hurts later.
+- **The trail (September → June):** advance through the year day by day. Supplies drain, kids stream in, and the calendar is full of landmarks — the Day After Halloween, Winter Break (a fort: rest and restock), Flu Season (the mountain pass, where runs go to die), Field Day, and the Last Day of School.
+- **Resources:** supplies, budget, reputation, and **sanity** — the real health bar.
+- **Grade level is the difficulty:** Elementary (more tears, easier fakers), Middle School (maximum drama), High School (sports injuries and bigger problems).
+
+## Signature mechanic: the faker check
+
+A student presents symptoms. Read the clues — the timing, the performance, the record — then decide:
+
+- **Treat him** — costs supplies
+- **Send him back** — risk: he was actually sick
+- **Rest 10 minutes and we'll see** — fakers get bored and recover miraculously
+- **Ask when he last pooped** — the veteran's opener. Half of all mystery stomach aches end right here.
+
+## Boss events
+
+Drawn from real school-nurse life: the Edible Incident, the Beer Case, helicopter parents, "we never got the reminder," dodgeball day, blacktop soccer, and the sub who did nothing while you were gone.
+
+## Status
+
+Design phase. Full design doc: [DESIGN.md](DESIGN.md). Concept art (title screen, trail view, faker check, the Edible Incident) exists and sets the art direction — pixel-art Oregon Trail homage, coming to the repo soon.
+
+Built with Phaser (2D, web). A family project: one game for each member of the family — this one is the nurse's.
