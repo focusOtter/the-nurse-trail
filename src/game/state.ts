@@ -179,11 +179,15 @@ export class GameStateManager {
   applyOutcome(deltas: OutcomeDeltas): void {
     if (this.current.status !== 'playing') return;
 
+    let suppliesShort = false;
     for (const key of SUPPLY_KEYS) {
-      this.current.supplies[key] = clamp(this.current.supplies[key] + (deltas.supplies?.[key] ?? 0), 0);
+      const remaining = this.current.supplies[key] + (deltas.supplies?.[key] ?? 0);
+      if (remaining < 0) suppliesShort = true;
+      this.current.supplies[key] = clamp(remaining, 0);
     }
     this.current.sanity = clamp(this.current.sanity + (deltas.sanity ?? 0), 0, 100);
-    this.current.reputation = clamp(this.current.reputation + (deltas.reputation ?? 0), 0, 100);
+    const reputation = deltas.reputation ?? 0;
+    this.current.reputation = clamp(this.current.reputation + (suppliesShort ? Math.min(reputation, 0) : reputation), 0, 100);
     this.current.scoreBonus = clamp(this.current.scoreBonus + (deltas.scoreBonus ?? 0), 0);
     this.current.budget = clamp(this.current.budget + (deltas.budget ?? 0), 0);
     this.current.dodgeballSpike = deltas.dodgeballSpike ?? this.current.dodgeballSpike;
