@@ -328,10 +328,11 @@ function topEntries(entries: readonly LeaderboardEntry[]): LeaderboardEntry[] {
 
 export class LeaderboardStore {
   private fallback = topEntries(DEFAULT_ENTRIES);
+  private storageDirty = false;
 
   getEntries(): LeaderboardEntry[] {
     try {
-      const saved = globalThis.localStorage.getItem(LEADERBOARD_KEY);
+      const saved = this.storageDirty ? null : globalThis.localStorage.getItem(LEADERBOARD_KEY);
       if (saved !== null) {
         const entries: unknown = JSON.parse(saved);
         if (Array.isArray(entries) && entries.length > 0 && entries.every(isLeaderboardEntry)) {
@@ -350,8 +351,9 @@ export class LeaderboardStore {
     this.fallback = topEntries([...this.getEntries(), { ...entry }]);
     try {
       globalThis.localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(this.fallback));
+      this.storageDirty = false;
     } catch {
-      // Keep the in-memory leaderboard when storage is unavailable.
+      this.storageDirty = true;
     }
     return this.fallback.map((record) => ({ ...record }));
   }
