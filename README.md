@@ -30,6 +30,14 @@ Four concept screens set the art direction — pixel-art Oregon Trail homage: ti
 
 **[View the concept art folder (Google Drive)](https://drive.google.com/drive/folders/1lGemEFA37_XzQgjl3pS2DqCOACnYNkOP)**
 
+## How this gets built
+
+This game follows the Focus Otter game-dev playbook — engine rules, art pipeline, and the prototype-to-production flow:
+
+**[focusOtter/game-dev-starter](https://github.com/focusOtter/game-dev-starter)** — how a Focus Otter game gets made.
+
+Short version: Phaser for 2D/web, prototype first, the player's verdict on feel is the acceptance test.
+
 ## Status
 
 Design phase. Full design doc: [DESIGN.md](DESIGN.md).
