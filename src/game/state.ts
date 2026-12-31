@@ -269,7 +269,12 @@ export class GameStateManager {
   }
 
   private nextEvent(): TrailEvent {
-    const available = TRAIL_EVENTS.filter((entry) => !entry.grades || entry.grades.includes(this.current.gradeLevel));
+    const nextWeek = this.current.week + 1;
+    const nextWeekIsScripted = LANDMARKS.some(({ id, weeks }) =>
+      weeks[0] === nextWeek || (id === 'flu_season' && weeks.slice(1, 3).includes(nextWeek)));
+    const available = TRAIL_EVENTS.filter((entry) =>
+      (!entry.grades || entry.grades.includes(this.current.gradeLevel))
+      && (!nextWeekIsScripted || !entry.choices.some(({ outcome }) => outcome.reminderPlan)));
     const event = this.pickUnseen(available, this.seenEvents);
     this.teacherReferral = event.id === 'teacher_dump_off';
     return event;
