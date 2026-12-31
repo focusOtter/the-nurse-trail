@@ -24,8 +24,14 @@ A student presents symptoms. Read the clues — the timing, the performance, the
 
 Drawn from real school-nurse life: the Edible Incident, the Beer Case, helicopter parents, "we never got the reminder," dodgeball day, blacktop soccer, and the sub who did nothing while you were gone.
 
+## Concept art
+
+Four concept screens set the art direction — pixel-art Oregon Trail homage: title screen, trail view, the faker check, and the Edible Incident.
+
+**[View the concept art folder (Google Drive)](https://drive.google.com/drive/folders/1lGemEFA37_XzQgjl3pS2DqCOACnYNkOP)**
+
 ## Status
 
-Design phase. Full design doc: [DESIGN.md](DESIGN.md). Concept art (title screen, trail view, faker check, the Edible Incident) exists and sets the art direction — pixel-art Oregon Trail homage, coming to the repo soon.
+Design phase. Full design doc: [DESIGN.md](DESIGN.md).
 
 Built with Phaser (2D, web). A family project: one game for each member of the family — this one is the nurse's.
