@@ -57,7 +57,7 @@ export class EdibleIncidentScene extends Phaser.Scene {
       { fontSize: '25px', wordWrap: { width: 471 } });
 
     drawRpgPanel(this, 550, 82, 388, 73);
-    this.timer = bodyText(this, 744, 99, '', { fontSize: '32px', color: '#ff8594' }).setOrigin(0.5, 0);
+    this.timer = bodyText(this, 744, 104, '', { fontSize: '24px', color: '#ff8594' }).setOrigin(0.5, 0);
     drawRpgPanel(this, 550, 164, 388, 71);
     pixelText(this, 568, 181, 'STRESS', { fontSize: '11px', color: '#ff69b4' });
     this.stressLabel = bodyText(this, 919, 171, '', { fontSize: '25px' }).setOrigin(1, 0);

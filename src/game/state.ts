@@ -48,6 +48,7 @@ function initialState(gradeLevel: GradeLevel, nurseName: string): GameState {
 }
 
 export class GameStateManager {
+  trailMessage = '';
   private current = initialState(DEFAULT_GRADE, 'Jess');
   private drainRemainder = { ...EMPTY_SUPPLIES };
   private seenFakerCases = new Set<string>();
@@ -73,6 +74,7 @@ export class GameStateManager {
 
   newGame(gradeLevel: GradeLevel, nurseName = 'Jess'): Readonly<GameState> {
     this.current = initialState(gradeLevel, nurseName);
+    this.trailMessage = '';
     this.drainRemainder = { ...EMPTY_SUPPLIES };
     this.seenFakerCases.clear();
     this.seenEvents.clear();

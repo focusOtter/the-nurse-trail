@@ -89,13 +89,13 @@ export class OutfittingScene extends Phaser.Scene {
       return;
     }
 
-    const warning = createModal(this, 'NO ICE PACKS?', 620, 268);
+    const warning = createModal(this, 'NO ICE PACKS?', 620, 314);
     this.modal = warning;
     warning.add(bodyText(this, 38, 86,
       'The universal medicine is missing from your cart. If you advance without any ice packs, your trail ends.',
       { fontSize: '27px', wordWrap: { width: 544 } }));
-    warning.add(createButton(this, 38, 184, 232, 54, 'Go Back', () => this.closeWarning(), { color: GOLD }));
-    warning.add(createButton(this, 294, 184, 288, 54, 'Start Anyway', () => this.depart(), { color: PINK }));
+    warning.add(createButton(this, 38, 230, 232, 54, 'Go Back', () => this.closeWarning(), { color: GOLD }));
+    warning.add(createButton(this, 294, 230, 288, 54, 'Start Anyway', () => this.depart(), { color: PINK }));
   }
 
   private closeWarning(): void {

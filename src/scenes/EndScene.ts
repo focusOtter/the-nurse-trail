@@ -50,7 +50,8 @@ export class EndScene extends Phaser.Scene {
       const y = 351 + (i % 4) * 31;
       this.add.image(x + 8, y + 11, SUPPLY_ICONS[key]).setScale(1.2);
       bodyText(this, x + 23, y + 1, SUPPLY_CATALOG[key].name, { fontSize: '18px' });
-      bodyText(this, x + 201, y - 1, String(state.supplies[key]), { fontSize: '22px', color: '#f5c842' }).setOrigin(1, 0);
+      const countX = i < 4 ? x + 188 : 500;
+      bodyText(this, countX, y - 1, String(state.supplies[key]), { fontSize: '22px', color: '#f5c842' }).setOrigin(1, 0);
     }
     this.add.rectangle(275, 488, 450, 1, 0x6583a5);
     pixelText(this, 46, 511, 'FINAL SCORE', { fontSize: '12px', color: '#f5c842' });

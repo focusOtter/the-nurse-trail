@@ -56,7 +56,7 @@ export class FakerCheckScene extends Phaser.Scene {
     drawRpgPanel(this, 22, 465, 916, 155);
     this.add.image(76, 535, 'nurse_portrait').setScale(3.3);
     pixelText(this, 126, 507, 'NURSE JESS', { color: '#ff69b4', fontSize: '10px' });
-    bodyText(this, 126, 531, 'What’s the\nright move?', { fontSize: '23px' });
+    bodyText(this, 126, 531, 'What’s the\nright move?', { fontSize: '18px' });
     for (const [index, [move, label, color]] of MOVES.entries()) {
       createButton(this, 259 + index % 2 * 326, 482 + Math.floor(index / 2) * 62, 316, 54, label,
         () => this.resolve(move), { color, fontSize: 11 });

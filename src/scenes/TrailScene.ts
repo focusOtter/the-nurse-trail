@@ -37,16 +37,22 @@ export class TrailScene extends Phaser.Scene {
   private paceHelp!: Text;
   private huntLabel!: Text;
   private setSeason!: (week: number) => void;
-  private modal?: { layer: Phaser.GameObjects.Container; dismissible: boolean };
+  private modal?: {
+    layer: Phaser.GameObjects.Container;
+    choices?: readonly (() => void)[];
+    confirm?: () => void;
+    dismissible?: boolean;
+  };
   private transitioning = false;
-  private message = '';
 
   constructor() {
     super('TrailScene');
   }
 
   init(data: TrailSceneData): void {
-    this.message = data.message ?? '';
+    gameState.trailMessage = gameState.state.week === 0
+      ? 'First bell. Set your pace, check the cart, and advance one week at a time.'
+      : data.message || 'Back in the hallway. Another bell is about to ring.';
     this.transitioning = false;
     this.modal = undefined;
   }
@@ -60,23 +66,25 @@ export class TrailScene extends Phaser.Scene {
     drawRpgPanel(this, 22, 449, 916, 106);
     this.weekLabel = pixelText(this, 40, 464, '', { color: '#f5c842', fontSize: '11px' });
     this.paceHelp = bodyText(this, 920, 456, '', { color: '#a9c6e2', fontSize: '20px' }).setOrigin(1, 0);
-    this.log = bodyText(this, 40, 482, '', { fontSize: '24px', wordWrap: { width: 874 } });
-    this.warning = pixelText(this, 40, 536, '', { color: '#ff98bf', fontSize: '9px' });
+    this.warning = pixelText(this, 40, 483, '', { color: '#ff98bf', fontSize: '9px' });
+    this.log = bodyText(this, 40, 504, '', { fontSize: '21px', wordWrap: { width: 874 } });
 
     createButton(this, 22, 568, 219, 53, 'Advance Week', () => this.advance(), { color: GREEN, fontSize: 13 });
     this.paceLabel = this.dynamicButton(253, 219, () => this.cyclePace(), GOLD);
     createButton(this, 484, 568, 209, 53, 'Supplies', () => this.openInventory(), { color: CYAN, fontSize: 13 });
     this.huntLabel = this.dynamicButton(705, 233, () => this.hunt(), PINK);
+    const confirm = (): void => {
+      if (this.modal) this.modal.confirm?.();
+      else this.advance();
+    };
     bindKeys(this, {
-      ' ': () => this.advance(), Enter: () => this.advance(),
+      ' ': confirm, Enter: confirm,
+      '1': () => this.modal?.choices?.[0]?.(),
+      '2': () => this.modal?.choices?.[1]?.(),
+      '3': () => this.modal?.choices?.[2]?.(),
+      '4': () => this.modal?.choices?.[3]?.(),
       Escape: () => { if (this.modal?.dismissible) this.closeModal(); },
     });
-
-    if (!this.message) {
-      this.message = gameState.state.week === 0
-        ? 'First bell. Set your pace, check the cart, and advance one week at a time.'
-        : 'Back in the hallway. Another bell is about to ring.';
-    }
     this.refresh();
   }
 
@@ -98,7 +106,7 @@ export class TrailScene extends Phaser.Scene {
     this.hud.updateState(this.hudState());
     this.setSeason(week);
     this.weekLabel.setText(week === 0 ? `${date.toUpperCase()} / FIRST BELL` : `${date.toUpperCase()} / WEEK ${week} OF ${TOTAL_WEEKS}`);
-    this.log.setText(this.message);
+    this.log.setText(gameState.trailMessage);
     this.paceLabel.setText(`Pace: ${PACE_INFO[pace].label}`);
     this.paceLabel.parentContainer.setName(this.paceLabel.text);
     this.paceHelp.setText(PACE_INFO[pace].help);
@@ -135,15 +143,15 @@ export class TrailScene extends Phaser.Scene {
         this.route('FakerCheckScene', { fakerCase: encounter.fakerCase });
         return;
       case 'event':
-        this.message = `This week at school: ${encounter.event.title}.`;
+        gameState.trailMessage = `This week at school: ${encounter.event.title}.`;
         this.openEvent(encounter.event);
         break;
       case 'tombstone':
-        this.message = 'A marker by the office door tells a cautionary tale.';
+        gameState.trailMessage = 'A marker by the office door tells a cautionary tale.';
         this.openTombstone(encounter.tombstone);
         break;
       case 'quiet':
-        this.message = QUIET_WEEKS[(gameState.state.week - 1) % QUIET_WEEKS.length];
+        gameState.trailMessage = QUIET_WEEKS[(gameState.state.week - 1) % QUIET_WEEKS.length];
         break;
     }
     this.refresh();
@@ -157,7 +165,7 @@ export class TrailScene extends Phaser.Scene {
   private finishIfNeeded(): boolean {
     if (gameState.state.status === 'playing') return false;
 
-    this.route('EndScene', { message: this.message });
+    this.route('EndScene', { message: gameState.trailMessage });
     return true;
   }
 
@@ -174,11 +182,11 @@ export class TrailScene extends Phaser.Scene {
 
     const found = gameState.huntCloset();
     if (found) {
-      this.message = `${found.message} (${found.sanity} sanity)`;
+      gameState.trailMessage = `${found.message} (${found.sanity} sanity)`;
       audioManager.playSuccess();
     } else {
       const remaining = gameState.weeksUntilClosetHunt;
-      this.message = `The closet needs time to refill. Try again in ${remaining} ${remaining === 1 ? 'week' : 'weeks'}.`;
+      gameState.trailMessage = `The closet needs time to refill. Try again in ${remaining} ${remaining === 1 ? 'week' : 'weeks'}.`;
       audioManager.playError();
     }
     if (!this.finishIfNeeded()) this.refresh();
@@ -188,7 +196,7 @@ export class TrailScene extends Phaser.Scene {
     if (!this.canAct) return;
 
     const modal = createModal(this, 'SUPPLY CLOSET', 720, 494);
-    this.modal = { layer: modal, dismissible: true };
+    this.modal = { layer: modal, dismissible: true, confirm: () => this.closeModal() };
     const { supplies } = gameState.state;
     for (const [index, key] of SUPPLY_KEYS.entries()) {
       const y = 79 + index * 47;
@@ -207,27 +215,41 @@ export class TrailScene extends Phaser.Scene {
     const isReminder = event.id.endsWith('_reminders') || event.id === 'reminder_wave';
     const title = event.id === 'reminder_wave' ? `REMINDER WAVE: ${event.title.toUpperCase()}` : event.title.toUpperCase();
     const modal = createModal(this, title, 760, 366);
-    this.modal = { layer: modal, dismissible: false };
     const body = bodyText(this, 39, 78, event.description, { wordWrap: { width: 679 }, fontSize: '27px' });
     modal.add(body);
-    for (const [i, { label, outcome }] of event.choices.entries()) {
+    const choices = event.choices.map(({ label, outcome }, i) => {
       const y = 148 + i * 62;
-      modal.add(createButton(this, 39, y, 682, 51, label, () => {
+      const choose = (): void => {
         if (this.modal?.layer !== modal) return;
         gameState.applyOutcome(outcome);
-        this.message = outcome.message;
+        gameState.trailMessage = outcome.message;
         this.closeModal();
-        if (!this.finishIfNeeded()) {
-          audioManager.playConfirm();
-          this.refresh();
-        }
-      }, { fontSize: 11, color: isReminder ? CYAN : GOLD }));
-    }
+        if (gameState.state.status === 'playing') audioManager.playConfirm();
+        this.refresh();
+        this.openEventResult(outcome.message);
+      };
+      const shortcut = i < 4 ? `${i + 1}. ` : '';
+      modal.add(createButton(this, 39, y, 682, 51, shortcut + label, choose, { fontSize: 11, color: isReminder ? CYAN : GOLD }).setName(label));
+      return choose;
+    });
+    this.modal = { layer: modal, choices, confirm: choices.length === 1 ? choices[0] : undefined };
+  }
+
+  private openEventResult(message: string): void {
+    const modal = createModal(this, 'EVENT RESULT', 760, 300);
+    const confirm = (): void => {
+      if (this.modal?.layer !== modal) return;
+      this.closeModal();
+      this.finishIfNeeded();
+    };
+    this.modal = { layer: modal, confirm };
+    modal.add(bodyText(this, 39, 88, message, { fontSize: '27px', wordWrap: { width: 682 } }));
+    modal.add(createButton(this, 231, 213, 298, 54, 'Continue', confirm));
   }
 
   private openTombstone(tombstone: Tombstone): void {
     const modal = createModal(this, 'A FALLEN NURSE', 694, 269);
-    this.modal = { layer: modal, dismissible: true };
+    this.modal = { layer: modal, dismissible: true, confirm: () => this.closeModal() };
     const stone = this.add.image(88, 117, 'icon_tombstone').setScale(5);
     const epitaph = bodyText(this, 145, 88, tombstone.epitaph, { fontSize: '30px', wordWrap: { width: 502 } });
     modal.add([stone, epitaph]);

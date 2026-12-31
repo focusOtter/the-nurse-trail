@@ -33,7 +33,9 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5, 0).setShadow(4, 5, '#070f26', 0, true, true);
     pixelText(this, 701, 190, 'TRAIL', { color: '#4fc3f7', fontSize: '57px', stroke: '#204977', strokeThickness: 6 })
       .setOrigin(0.5, 0).setShadow(4, 5, '#070f26', 0, true, true);
-    bodyText(this, 701, 267, 'Can you survive the school year?', { color: '#f5c842', fontSize: '30px' })
+    bodyText(this, 701, 267, 'Can you survive the school year?', {
+      color: '#f5c842', fontSize: '24px', align: 'center', wordWrap: { width: 400 },
+    })
       .setOrigin(0.5, 0);
     this.add.rectangle(701, 318, 388, 2, 0x3a5988);
 
